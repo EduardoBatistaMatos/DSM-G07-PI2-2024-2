@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de Login</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ad945e; 
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+            background-color: yellow;
+            padding: 20px;
+                    
+        }
+
+        h1 {
+        font-size: 36px;
+        font-family:Georgia, 'Times New Roman', Times, serif;
+        color: rgb(73, 59, 29);
+        margin: 0;
+        
+        }
+
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family:Georgia, 'Times New Roman', Times, serif;
+            background-color: rgb(243, 245, 157); 
+            padding: 5px 20px; 
+        }
+
+
+        .nav-left {
+            display: flex;
+            gap: 30px; 
+        }
+        .icon {
+            color: black; 
+            text-decoration: none;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+        .login-container {
+            background-color: beige;
+            padding: 60px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 400px; 
+            margin: 50px auto; 
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #e6e6fa; 
+            font-size: 16px;
+        }
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50; 
+            color: black; 
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #45a049; 
+        }
+        .link {
+            text-align: center;
+            margin-top: 10px;
+        }
+        h2 {
+            color: black; 
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed; 
+            bottom: 0; 
+            left: 0;
+            width: 100%; 
+            z-index: 10; 
+}
+
+        .alert {
+        background-color: #f8d7da;
+        color: #721c24; 
+        padding: 15px;
+        border: 1px solid #f5c6cb; 
+        border-radius: 4px;
+        margin-bottom: 15px; 
+        display: none;
+        text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Auto Feed</h1>
+    
+</header>
+
+<div class="nav-bar">
+    <nav class="nav-left">
+                  
+        
+    </nav>
+    <div class="nav-right">
+        <a href="/login" class="icon">Login</a>
+
+    </div>
+</div>
+
+<div class="login-container">
+    <h2>Login</h2> 
+    <form action="/login" method="post">
+        <div class="alert" style="<%= mensagem ? 'display: block;' : 'display: none;' %>">
+            <%= mensagem %>
+        </div>
+        
+        <div class="form-group">
+            <label for="username">Usuário:</label>
+            <input type="text" name="usuario" placeholder="Usuário" required>
+        </div>
+        <div class="form-group">                             
+            <label for="password">Senha:</label>
+            <input type="password" name="senha" placeholder="Senha" required>
+        </div>
+        <button type="submit" class="btn">Entrar</button>
+        
+    </form>
+
+    <div class="link">
+        <p>Ainda não tem uma conta? <a href="/criarconta/indexcriarconta">Criar conta</a></p>
+    </div>
+</div>
+
+
+<footer>
+    <p>&copy; 2024 Auto Feed. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
